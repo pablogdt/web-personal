@@ -89,7 +89,7 @@ curl -s https://pablogomezdeltorno.es/api/experiences
 
 Limitaciones de GitHub Pages (hosting estático):
 - **Content-Type:** Pages lo decide por la extensión del archivo y no se puede configurar. Por eso cada recurso existe dos veces: `/api/me` (ruta REST, se sirve como `application/octet-stream`; con `curl` da igual, pero el navegador lo descarga) y `/api/me.json` (mismo cuerpo, servido como `application/json`; es el que enlaza la web).
-- **Sin rutas por elemento** (`/experiences/{id}`): un archivo `experiences` y una carpeta `experiences/` no pueden convivir. Los elementos se identifican por `id` dentro de la colección.
+- **Rutas por elemento** (`/experiences/{id}`, `/projects/{id}`…): funcionan en la terminal de la web (`curl /experiences/diverger`, con `404` y la lista de ids válidos si no existe; cada experiencia y proyecto tiene además un botón `GET` en la página). En el hosting no se publican, porque un archivo `experiences` y una carpeta `experiences/` no pueden convivir; ahí los elementos se identifican por `id` dentro de la colección.
 - **Errores y métodos:** una ruta inexistente devuelve la página `404.html`, no un JSON de error. Solo hay `GET`: para escribirte, la terminal tiene el comando `mail`, que abre la app de correo del visitante (`mailto`).
 
 ## La terminal

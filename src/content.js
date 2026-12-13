@@ -53,7 +53,7 @@ window.CONTENT = {
              "Technical leadership and mentoring for the engineering team."],
         es: ["Análisis y definición de una nueva plataforma de integración con terceros para alquiler de coches.",
              "Liderazgo técnico y mentoring del equipo de ingeniería."] } },
-    { id: "atsistemas", company: { en: "knowmad mood (then atSistemas)", es: "knowmad mood (entonces atSistemas)" }, role: "Senior Software Engineer", client: "Inditex",
+    { id: "knowmad-mood", company: { en: "knowmad mood (then atSistemas)", es: "knowmad mood (entonces atSistemas)" }, role: "Senior Software Engineer", client: "Inditex",
       from: "2021-03", to: "2022-01", tags: ["dev"],
       domain: { en: "Real-time streams for Inditex", es: "Streams en tiempo real para Inditex" },
       bullets: {
@@ -75,7 +75,7 @@ window.CONTENT = {
       bullets: {
         en: ["New features for the online sales platform, in a high-transaction environment where performance mattered."],
         es: ["Nuevas funcionalidades para la plataforma de venta online, en un entorno de alto volumen de transacciones donde el rendimiento importaba."] } },
-    { id: "early", company: { en: "Before 2014", es: "Antes de 2014" }, role: "", companies: ["AdMargin", "Mecalux", "University of Oviedo", "HC Energía"],
+    { id: "before-2014", company: { en: "Before 2014", es: "Antes de 2014" }, role: "", companies: ["AdMargin", "Mecalux", "University of Oviedo", "HC Energía"],
       from: "2008-06", to: "2014-06", tags: ["dev"], early: true,
       domain: { en: "Early career", es: "Primeros años" },
       bullets: {
@@ -126,7 +126,7 @@ window.CONTENT = {
 /* The public JSON API (served from /api by GitHub Pages and shown in the terminal).
    One builder, used both by the page and by gen_api.js, so both always return the same representation.
    Resources are nouns, collections are plural, every item has an id, keys are snake_case and dates ISO 8601. */
-window.buildApi = function (C) {
+window.buildApi = function (C, opts) {
   var en = function (v) { return v && typeof v === "object" && !Array.isArray(v) && ("en" in v) ? v.en : v; };
   var slug = function (s) { return String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); };
   var base = "https://" + C.domain + "/api";
@@ -153,6 +153,18 @@ window.buildApi = function (C) {
   }));
   R["/languages"] = list("/languages", C.languageList.map(function (l) { return { id: l.code, name: l.name, level: l.level, certificate: l.certificate || null }; }));
   R["/contact"] = { email: C.email, linkedin: C.links.linkedin, github: C.links.github, _links: { self: link("/contact"), me: link("/me") } };
+  /* Item resources (/experiences/{id}, /projects/{id}…). Only for the in-page terminal: on static hosting a
+     file "experiences" and a folder "experiences/" can't coexist, so gen_api.js builds collections only. */
+  if (opts && opts.items) {
+    Object.keys(R).forEach(function (p) {
+      if (!Array.isArray(R[p].data)) return;
+      R[p].data = R[p].data.map(function (item) {
+        var self = link(p + "/" + item.id), withLinks = Object.assign({}, item, { _links: { self: self } });
+        R[p + "/" + item.id] = Object.assign({}, item, { _links: { self: self, collection: link(p) } });
+        return withLinks;
+      });
+    });
+  }
   return { base: base, resources: R };
 };
 

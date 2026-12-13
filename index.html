@@ -72,7 +72,7 @@ window.CONTENT = {
              "Technical leadership and mentoring for the engineering team."],
         es: ["Análisis y definición de una nueva plataforma de integración con terceros para alquiler de coches.",
              "Liderazgo técnico y mentoring del equipo de ingeniería."] } },
-    { id: "atsistemas", company: { en: "knowmad mood (then atSistemas)", es: "knowmad mood (entonces atSistemas)" }, role: "Senior Software Engineer", client: "Inditex",
+    { id: "knowmad-mood", company: { en: "knowmad mood (then atSistemas)", es: "knowmad mood (entonces atSistemas)" }, role: "Senior Software Engineer", client: "Inditex",
       from: "2021-03", to: "2022-01", tags: ["dev"],
       domain: { en: "Real-time streams for Inditex", es: "Streams en tiempo real para Inditex" },
       bullets: {
@@ -94,7 +94,7 @@ window.CONTENT = {
       bullets: {
         en: ["New features for the online sales platform, in a high-transaction environment where performance mattered."],
         es: ["Nuevas funcionalidades para la plataforma de venta online, en un entorno de alto volumen de transacciones donde el rendimiento importaba."] } },
-    { id: "early", company: { en: "Before 2014", es: "Antes de 2014" }, role: "", companies: ["AdMargin", "Mecalux", "University of Oviedo", "HC Energía"],
+    { id: "before-2014", company: { en: "Before 2014", es: "Antes de 2014" }, role: "", companies: ["AdMargin", "Mecalux", "University of Oviedo", "HC Energía"],
       from: "2008-06", to: "2014-06", tags: ["dev"], early: true,
       domain: { en: "Early career", es: "Primeros años" },
       bullets: {
@@ -145,7 +145,7 @@ window.CONTENT = {
 /* The public JSON API (served from /api by GitHub Pages and shown in the terminal).
    One builder, used both by the page and by gen_api.js, so both always return the same representation.
    Resources are nouns, collections are plural, every item has an id, keys are snake_case and dates ISO 8601. */
-window.buildApi = function (C) {
+window.buildApi = function (C, opts) {
   var en = function (v) { return v && typeof v === "object" && !Array.isArray(v) && ("en" in v) ? v.en : v; };
   var slug = function (s) { return String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); };
   var base = "https://" + C.domain + "/api";
@@ -172,6 +172,18 @@ window.buildApi = function (C) {
   }));
   R["/languages"] = list("/languages", C.languageList.map(function (l) { return { id: l.code, name: l.name, level: l.level, certificate: l.certificate || null }; }));
   R["/contact"] = { email: C.email, linkedin: C.links.linkedin, github: C.links.github, _links: { self: link("/contact"), me: link("/me") } };
+  /* Item resources (/experiences/{id}, /projects/{id}…). Only for the in-page terminal: on static hosting a
+     file "experiences" and a folder "experiences/" can't coexist, so gen_api.js builds collections only. */
+  if (opts && opts.items) {
+    Object.keys(R).forEach(function (p) {
+      if (!Array.isArray(R[p].data)) return;
+      R[p].data = R[p].data.map(function (item) {
+        var self = link(p + "/" + item.id), withLinks = Object.assign({}, item, { _links: { self: self } });
+        R[p + "/" + item.id] = Object.assign({}, item, { _links: { self: self, collection: link(p) } });
+        return withLinks;
+      });
+    });
+  }
   return { base: base, resources: R };
 };
 
@@ -282,6 +294,9 @@ window.SITE = (function () {
   .xp li { position: relative; padding: 0 0 2.2rem 1.6rem; }
   .xp li::before { content: ""; position: absolute; left: -5px; top: .55rem; width: 9px; height: 9px; border-radius: 50%; background: var(--bg); border: 2px solid var(--prompt); }
   .xp h3 { margin: 0; font: 800 1.15rem/1.35 var(--mono); }
+  .get { margin-left: .6rem; padding: .1rem .45rem; border: 1px solid var(--rule); border-radius: 4px; background: none; cursor: pointer; font: 600 .72rem var(--mono); color: var(--muted); vertical-align: .15em; }
+  .get:hover { color: var(--key); border-color: currentColor; }
+  .card .path .get { margin-left: 0; color: var(--c); border-color: currentColor; }
   .xp .meta { display: flex; flex-wrap: wrap; gap: .3rem .9rem; margin-top: .2rem; font: .82rem var(--mono); color: var(--muted); }
   .tags { display: inline-flex; gap: .4rem; }
   .tag { font: 600 .72rem var(--mono); padding: .05rem .45rem; border-radius: 4px; color: var(--c); border: 1px solid var(--c); }
@@ -370,7 +385,7 @@ window.SITE = (function () {
 (function () {
   var S = window.SITE, C = S.C, t = S.t, esc = S.esc, $ = function (id) { return document.getElementById(id); };
   var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var API = window.buildApi(C), BASE = API.base, R = API.resources;
+  var API = window.buildApi(C, { items: true }), BASE = API.base, R = API.resources;
 
   var UI = {
     en: { theme: { dark: "light", light: "dark" }, hint: "Try:", typeHere: "type a command", sections: "Endpoints",
@@ -394,7 +409,7 @@ window.SITE = (function () {
     var pad = ind + "  ";
     if (Array.isArray(v)) return "[\n" + v.map(function (x) { return pad + json(x, pad); }).join(",\n") + "\n" + ind + "]";
     if (v && typeof v === "object") return "{\n" + Object.keys(v).map(function (k) { return pad + '<span class="k">"' + esc(k) + '"</span>: ' + json(v[k], pad); }).join(",\n") + "\n" + ind + "}";
-    if (typeof v === "number") return '<span class="n">' + v + "</span>";
+    if (typeof v === "number" || typeof v === "boolean") return '<span class="n">' + v + "</span>";
     if (v === null) return '<span class="n">null</span>';
     return '<span class="s">' + esc(JSON.stringify(String(v))) + "</span>";
   }
@@ -422,6 +437,12 @@ window.SITE = (function () {
     var e = { status: code, code: slug, message: message }; for (var k in extra) e[k] = extra[k];
     return status(code, text) + json({ error: e });
   }
+  function topLevel() { return Object.keys(R).filter(function (p) { return p.lastIndexOf("/") === 0; }); }
+  /* Runs a command as if the visitor had typed it (used by the GET buttons in the docs) */
+  function exec(cmd) {
+    document.querySelector(".term").scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+    print(promptHTML() + " " + esc(cmd)); run(cmd);
+  }
   function curl(str) {
     var a = argv(str).slice(1), method = "GET", data = null, url = null;
     for (var i = 0; i < a.length; i++) {
@@ -436,7 +457,10 @@ window.SITE = (function () {
     var p = resolve(url);
     if (R[p]) return method === "GET" ? json(R[p]) : method === "HEAD" ? status(200, "OK").replace(/\n$/, "")
       : err(405, "Method Not Allowed", "method_not_allowed", method + " is not supported on " + p + ".", { allow: ["GET", "HEAD"] });
-    return err(404, "Not Found", "not_found", "No resource at " + p, { resources: Object.keys(R) });
+    var m = p.match(/^(\/[a-z]+)\/([^/]+)$/);
+    if (m && R[m[1]] && Array.isArray(R[m[1]].data))
+      return err(404, "Not Found", "not_found", "No item '" + m[2] + "' in " + m[1] + ".", { available_ids: R[m[1]].data.map(function (d) { return d.id; }) });
+    return err(404, "Not Found", "not_found", "No resource at " + p, { resources: topLevel() });
   }
 
   /* ---------- terminal ---------- */
@@ -454,7 +478,7 @@ window.SITE = (function () {
   var cmds = {
     help: function () { return u().help.map(function (h) { return '<span class="k">' + esc((h[0] + "                      ").slice(0, 22)) + "</span>" + '<span class="c">' + h[1] + "</span>"; }).join("\n"); },
     whoami: function () { return json(R["/me"]); },
-    api: function () { return '<span class="c"># ' + BASE + "</span>\n" + Object.keys(R).map(function (p) { return '<span class="k">GET</span> ' + p; }).join("\n"); },
+    api: function () { return '<span class="c"># ' + BASE + "</span>\n" + topLevel().map(function (p) { return '<span class="k">GET</span> ' + p + (Array.isArray(R[p].data) ? '\n<span class="k">GET</span> ' + p + "/{id}" : ""); }).join("\n"); },
     experience: function () {
       return C.experience.map(function (x) {
         return '<span class="p">' + esc(t(x.company)) + '</span> <span class="c">' + S.fmt(x.from) + " → " + S.fmt(x.to) + "</span>" + (x.role ? "\n  " + esc(x.role + (x.team ? " · " + x.team : "") + (x.client ? " · " + x.client : "")) : "");
@@ -509,11 +533,11 @@ window.SITE = (function () {
     function head(id, path) { return '<section id="' + id + '"><h2 class="ep"><span class="m">GET</span>' + path + '<a class="raw" href="api' + path + '.json">.json</a></h2><p class="desc">' + U[id] + "</p>"; }
     h += head("me", "/me") + '<div class="lines3">' + C.lines.map(function (l) { return '<div class="ln ' + l.id + '"><h3>' + t(l.title) + "</h3><p>" + t(l.text) + "</p></div>"; }).join("") + "</div></section>";
     h += head("experience", "/experiences") + '<ol class="xp">' + C.experience.map(function (x) {
-      return "<li><h3>" + esc(t(x.company)) + '</h3><div class="meta">' + (x.role ? "<span>" + esc(x.role + (x.team ? " · " + x.team : "") + (x.client ? " · " + x.client : "")) + "</span>" : "") + "<span>" + S.fmt(x.from) + " – " + S.fmt(x.to) + '</span><span class="tags">' +
+      return "<li><h3>" + esc(t(x.company)) + ' <button type="button" class="get" data-cmd="curl /experiences/' + x.id + '">GET /experiences/' + x.id + '</button></h3><div class="meta">' + (x.role ? "<span>" + esc(x.role + (x.team ? " · " + x.team : "") + (x.client ? " · " + x.client : "")) + "</span>" : "") + "<span>" + S.fmt(x.from) + " – " + S.fmt(x.to) + '</span><span class="tags">' +
         x.tags.map(function (g) { return '<span class="tag ' + g + '">' + g + "</span>"; }).join("") + "</span></div><ul>" + t(x.bullets).map(function (b) { return "<li>" + esc(b) + "</li>"; }).join("") + "</ul></li>";
     }).join("") + "</ol></section>";
     h += head("projects", "/projects") + '<div class="proj">' + C.projects.map(function (p) {
-      return '<article class="card ' + p.tag + '"><div class="path">id: ' + p.id + "</div><h3>" + esc(t(p.title)) + "</h3><p>" + esc(t(p.text)) + '</p><a href="' + p.link + '">' + t(p.linkText) + "</a></article>";
+      return '<article class="card ' + p.tag + '"><div class="path"><button type="button" class="get" data-cmd="curl /projects/' + p.id + '">GET /projects/' + p.id + "</button></div><h3>" + esc(t(p.title)) + "</h3><p>" + esc(t(p.text)) + '</p><a href="' + p.link + '">' + t(p.linkText) + "</a></article>";
     }).join("") + "</div></section>";
     h += head("skills", "/skills") + '<div class="tools">' + C.tools.map(function (g) {
       return '<div class="' + g.tag + '"><h3>' + t(g.title) + "</h3><ul>" + g.items.map(function (i) { return "<li>" + esc(t(i)) + "</li>"; }).join("") + "</ul></div>";
@@ -522,6 +546,7 @@ window.SITE = (function () {
       "<div><h3>" + (S.lang === "es" ? "Idiomas" : "Languages") + ' <a class="raw" href="api/languages.json">GET /languages</a></h3><p>' + t(C.languages) + "</p></div></div></section>";
     h += head("contact", "/contact").replace("<section", '<section class="contact"') + '<p class="big">' + t(C.contactPitch) + '</p><div class="curl"><span class="c"># email</span>\n<br><a href="mailto:' + C.email + '">' + C.email + '</a><br><span class="c"># linkedin</span><br><a href="' + C.links.linkedin + '">' + C.links.linkedin.replace("https://www.", "") + '</a><br><span class="c"># github</span><br><a href="' + C.links.github + '">' + C.links.github.replace("https://", "") + "</a></div></section>";
     $("docs").innerHTML = h;
+    $("docs").onclick = function (e) { var b = e.target.closest(".get"); if (b) exec(b.dataset.cmd); };
     $("side").innerHTML = "<p>" + U.sections + "</p>" + SECTIONS.map(function (s) { return '<a href="#' + s[0] + '"><b>GET</b>' + s[1] + "</a>"; }).join("");
     spy();
   }
