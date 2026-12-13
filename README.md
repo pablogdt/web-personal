@@ -79,7 +79,6 @@ API JSON estática, de solo lectura, generada desde `src/content.js` por `build.
 | GET | `/education` | Titulaciones |
 | GET | `/languages` | Idiomas |
 | GET | `/contact` | Email y perfiles |
-| POST | `/messages` | Solo en la terminal de la web: valida el cuerpo y abre la app de correo del visitante con el mensaje (`mailto`). Responde `202`, `400`, `422` o `405` |
 
 Convenciones: recursos con sustantivos y colecciones en plural; cada elemento lleva `id`; claves en `snake_case`; fechas ISO 8601 (`2026-10`, `end_date: null` = puesto actual); las colecciones van envueltas en `{ data, count, _links }`.
 
@@ -91,10 +90,10 @@ curl -s https://pablogomezdeltorno.es/api/experiences
 Limitaciones de GitHub Pages (hosting estático):
 - **Content-Type:** Pages lo decide por la extensión del archivo y no se puede configurar. Por eso cada recurso existe dos veces: `/api/me` (ruta REST, se sirve como `application/octet-stream`; con `curl` da igual, pero el navegador lo descarga) y `/api/me.json` (mismo cuerpo, servido como `application/json`; es el que enlaza la web).
 - **Sin rutas por elemento** (`/experiences/{id}`): un archivo `experiences` y una carpeta `experiences/` no pueden convivir. Los elementos se identifican por `id` dentro de la colección.
-- **Errores y métodos:** fuera de la terminal, una ruta inexistente devuelve la página `404.html`, no un JSON de error, y solo hay `GET`. `POST /messages` existe únicamente dentro de la terminal de la web: GitHub Pages no acepta `POST`, y así no hay nada que un bot pueda usar para enviarte spam.
+- **Errores y métodos:** una ruta inexistente devuelve la página `404.html`, no un JSON de error. Solo hay `GET`: para escribirte, la terminal tiene el comando `mail`, que abre la app de correo del visitante (`mailto`).
 
 ## La terminal
 
-Comandos: `help`, `api` (lista de endpoints), `curl` (entiende `-X`, `-d` y comillas: `curl /experiences`, `curl -X POST /messages -d '{"message": "…"}'`), `whoami`, `experience`, `skills`, `projects`, `contact`, `open github|linkedin`, `lang en|es`, `theme`, `clear`. Con **Ctrl K** (o ⌘K) se abre la paleta de comandos.
+Comandos: `help`, `api` (lista de endpoints), `curl /<recurso>` (llama a la API; acepta `/me`, `me` o la URL completa; otros métodos devuelven `405`), `mail [mensaje]` (abre la app de correo del visitante), `whoami`, `experience`, `skills`, `projects`, `contact`, `open github|linkedin`, `lang en|es`, `theme`, `clear`. Con **Ctrl K** (o ⌘K) se abre la paleta de comandos.
 
 El tema sigue el del sistema hasta que el visitante lo cambia; el idioma, el del navegador. Las dos elecciones se guardan en `localStorage`.
