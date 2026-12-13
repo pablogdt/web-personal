@@ -30,7 +30,7 @@ window.CONTENT = {
 
   experience: [
     { id: "diverger", company: "Diverger", role: "Software Architect", client: "Inditex",
-      from: "2026-10", to: null, tags: ["dev", "arch"],
+      from: "2026-10", to: null, tags: ["dev", "arch", "ai"],
       domain: { en: "Software architecture for Inditex", es: "Arquitectura de software para Inditex" },
       bullets: {
         en: ["Software architect at Diverger, working for Inditex."],
