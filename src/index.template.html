@@ -120,6 +120,10 @@
   .contact .big { font-size: clamp(1.3rem, 2.6vw, 1.75rem); line-height: 1.35; max-width: 34ch; margin: 0 0 1.5rem; }
   .curl { background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 1rem 1.2rem; font: .9rem/1.7 var(--mono); overflow-x: auto; }
   .curl a { color: var(--str); }
+  .ep.post { margin-top: 2.5rem; font-size: clamp(1.1rem, 2vw, 1.4rem); }
+  .ep.post .m { color: var(--prompt); }
+  .ep.post + .desc { margin-bottom: 1rem; }
+  .chip.try { margin-top: .9rem; color: var(--key); border-color: currentColor; }
   footer { padding: 2rem 0 3rem; border-top: 1px solid var(--rule); font: .8rem var(--mono); color: var(--muted); }
 
   /* palette */
@@ -187,14 +191,14 @@
     en: { theme: { dark: "light", light: "dark" }, hint: "Try:", typeHere: "type a command", sections: "Endpoints",
           me: "Who I am and what I do", experience: "Where I've worked, newest first", projects: "Things I build in my own time",
           skills: "Tools I work with", education: "Education and languages", contact: "Get in touch",
-          unknown: "command not found. Type help.", mailOpen: "Opening your email app…", mailSubject: "Hello from your website", copied: "Email copied", palette: "Type a command or section…",
-          help: [["help", "list commands"], ["api", "list API endpoints"], ["curl /<resource>", "call the API, e.g. curl /experiences"], ["whoami", "short profile"], ["experience", "career, newest first"], ["skills", "toolbox"], ["projects", "side projects"], ["contact", "how to reach me"], ["mail [message]", "write me from your email app"], ["open github|linkedin", "open a profile"], ["lang en|es", "switch language"], ["theme", "toggle light/dark"], ["clear", "clear the screen"]],
+          unknown: "command not found. Type help.", mailOpen: "Opening your email app…", postNote: "this terminal only: opens your email app", tryIt: "Try it in the terminal", mailSubject: "Hello from your website", copied: "Email copied", palette: "Type a command or section…",
+          help: [["help", "list commands"], ["api", "list API endpoints"], ["curl /<resource>", "call the API, e.g. curl /experiences"], ["curl -X POST /messages", "send me a message: -d '{\"message\": \"…\"}'"], ["whoami", "short profile"], ["experience", "career, newest first"], ["skills", "toolbox"], ["projects", "side projects"], ["contact", "how to reach me"], ["mail [message]", "write me from your email app"], ["open github|linkedin", "open a profile"], ["lang en|es", "switch language"], ["theme", "toggle light/dark"], ["clear", "clear the screen"]],
           foot: "Hand-written HTML. Hosted on GitHub Pages. Press Ctrl K to navigate." },
     es: { theme: { dark: "claro", light: "oscuro" }, hint: "Prueba:", typeHere: "escribe un comando", sections: "Endpoints",
           me: "Quién soy y a qué me dedico", experience: "Dónde he trabajado, de lo más reciente a lo más antiguo", projects: "Lo que construyo en mi tiempo libre",
           skills: "Herramientas con las que trabajo", education: "Formación e idiomas", contact: "Contacto",
-          unknown: "comando no encontrado. Escribe help.", mailOpen: "Abriendo tu app de correo…", mailSubject: "Hola desde tu web", copied: "Email copiado", palette: "Escribe un comando o sección…",
-          help: [["help", "lista de comandos"], ["api", "lista de endpoints de la API"], ["curl /<recurso>", "llama a la API, p. ej. curl /experiences"], ["whoami", "perfil breve"], ["experience", "trayectoria, lo más reciente primero"], ["skills", "herramientas"], ["projects", "proyectos propios"], ["contact", "cómo contactarme"], ["mail [mensaje]", "escríbeme desde tu app de correo"], ["open github|linkedin", "abrir un perfil"], ["lang en|es", "cambiar idioma"], ["theme", "cambiar claro/oscuro"], ["clear", "limpiar la pantalla"]],
+          unknown: "comando no encontrado. Escribe help.", mailOpen: "Abriendo tu app de correo…", postNote: "solo en esta terminal: abre tu app de correo", tryIt: "Probar en la terminal", mailSubject: "Hola desde tu web", copied: "Email copiado", palette: "Escribe un comando o sección…",
+          help: [["help", "lista de comandos"], ["api", "lista de endpoints de la API"], ["curl /<recurso>", "llama a la API, p. ej. curl /experiences"], ["curl -X POST /messages", "envíame un mensaje: -d '{\"message\": \"…\"}'"], ["whoami", "perfil breve"], ["experience", "trayectoria, lo más reciente primero"], ["skills", "herramientas"], ["projects", "proyectos propios"], ["contact", "cómo contactarme"], ["mail [mensaje]", "escríbeme desde tu app de correo"], ["open github|linkedin", "abrir un perfil"], ["lang en|es", "cambiar idioma"], ["theme", "cambiar claro/oscuro"], ["clear", "limpiar la pantalla"]],
           foot: "HTML escrito a mano. Alojado en GitHub Pages. Pulsa Ctrl K para navegar." }
   };
   function u() { return UI[S.lang]; }
@@ -207,7 +211,7 @@
     if (v && typeof v === "object") return "{\n" + Object.keys(v).map(function (k) { return pad + '<span class="k">"' + esc(k) + '"</span>: ' + json(v[k], pad); }).join(",\n") + "\n" + ind + "}";
     if (typeof v === "number") return '<span class="n">' + v + "</span>";
     if (v === null) return '<span class="n">null</span>';
-    return '<span class="s">"' + esc(v) + '"</span>';
+    return '<span class="s">' + esc(JSON.stringify(String(v))) + "</span>";
   }
   /* "curl /experiences", "curl experiences" or the full URL all resolve to the same resource */
   function resolve(arg) {
@@ -215,11 +219,56 @@
     if (p.charAt(0) !== "/") p = "/" + p;
     return p;
   }
-  function curl(arg) {
-    var p = resolve(arg), body = R[p];
-    if (!arg) return '<span class="n">curl: try curl /me</span>';
-    if (body) return json(body);
-    return json({ error: { status: 404, code: "not_found", message: "No resource at " + p, resources: Object.keys(R) } });
+  /* Shell-style tokenizer: respects 'single' and "double" quotes so -d '{"a": "b c"}' stays one argument */
+  function argv(str) {
+    var out = [], cur = "", q = null, has = false;
+    for (var i = 0; i < str.length; i++) {
+      var ch = str.charAt(i);
+      if (q) { if (ch === q) q = null; else if (ch === "\\" && q === '"' && i + 1 < str.length) cur += str.charAt(++i); else cur += ch; }
+      else if (ch === "'" || ch === '"') { q = ch; has = true; }
+      else if (/\s/.test(ch)) { if (cur || has) out.push(cur); cur = ""; has = false; }
+      else cur += ch;
+    }
+    if (cur || has) out.push(cur);
+    return out;
+  }
+  function status(code, text) { return '<span class="c">&lt; HTTP/1.1 ' + code + " " + text + "</span>\n"; }
+  function err(code, text, slug, message, extra) {
+    var e = { status: code, code: slug, message: message }; for (var k in extra) e[k] = extra[k];
+    return status(code, text) + json({ error: e });
+  }
+  var MSG_EXAMPLE = "curl -X POST /messages -d '{\"subject\": \"Hello\", \"message\": \"Hi Pablo, shall we talk?\"}'";
+  /* POST /messages exists only in this terminal: the site is static, so the message is handed to the
+     visitor's own email app (mailto). Nothing is sent by the site, so there is nothing for bots to abuse. */
+  function postMessage(data) {
+    if (data == null || data === "") return err(400, "Bad Request", "missing_body", "Send the message as the request body (-d).", { example: MSG_EXAMPLE });
+    var o = null; try { o = JSON.parse(data); } catch (e) {}
+    var msg = o && typeof o === "object" ? (o.message || o.text || o.body) : data;
+    var subject = (o && o.subject) || u().mailSubject;
+    if (!msg || !String(msg).trim()) return err(422, "Unprocessable Entity", "validation_failed", "Field 'message' is required.", { example: MSG_EXAMPLE });
+    if (String(msg).length > 4000) return err(422, "Unprocessable Entity", "validation_failed", "Field 'message' must be 4000 characters or fewer.");
+    var bodyText = String(msg) + (o && o.name ? "\n\n— " + o.name : "");
+    setTimeout(function () { mail(bodyText, subject); }, 150);
+    return status(202, "Accepted") + json({ status: 202, result: "accepted", delivery: "mailto",
+      detail: "Your email app is opening with this message. Press send there to deliver it.", to: C.email, subject: subject, message: String(msg) });
+  }
+  function curl(str) {
+    var a = argv(str).slice(1), method = "GET", data = null, url = null;
+    for (var i = 0; i < a.length; i++) {
+      var x = a[i];
+      if (x === "-X" || x === "--request") method = String(a[++i] || "").toUpperCase();
+      else if (/^-X./.test(x)) method = x.slice(2).toUpperCase();
+      else if (x === "-d" || x === "--data" || x === "--data-raw" || x === "--data-binary") { data = a[++i]; if (method === "GET") method = "POST"; }
+      else if (x === "-H" || x === "--header") i++;
+      else if (x.charAt(0) !== "-") url = x;
+    }
+    if (!url) return '<span class="n">curl: no URL specified. Try curl /me or ' + esc(MSG_EXAMPLE) + "</span>";
+    var p = resolve(url);
+    if (p === "/messages") return method === "POST" ? postMessage(data)
+      : err(405, "Method Not Allowed", "method_not_allowed", method + " is not supported on /messages.", { allow: ["POST"] });
+    if (R[p]) return method === "GET" ? json(R[p]) : method === "HEAD" ? status(200, "OK").replace(/\n$/, "")
+      : err(405, "Method Not Allowed", "method_not_allowed", method + " is not supported on " + p + ".", { allow: ["GET", "HEAD"] });
+    return err(404, "Not Found", "not_found", "No resource at " + p, { resources: Object.keys(R).concat(["/messages"]) });
   }
 
   /* ---------- terminal ---------- */
@@ -237,7 +286,7 @@
   var cmds = {
     help: function () { return u().help.map(function (h) { return '<span class="k">' + esc((h[0] + "                      ").slice(0, 22)) + "</span>" + '<span class="c">' + h[1] + "</span>"; }).join("\n"); },
     whoami: function () { return json(R["/me"]); },
-    api: function () { return '<span class="c"># ' + BASE + "</span>\n" + Object.keys(R).map(function (p) { return '<span class="k">GET</span> ' + p; }).join("\n"); },
+    api: function () { return '<span class="c"># ' + BASE + "</span>\n" + Object.keys(R).map(function (p) { return '<span class="k">GET </span> ' + p; }).join("\n") + '\n<span class="k">POST</span> /messages  <span class="c"># ' + u().postNote + "</span>"; },
     experience: function () {
       return C.experience.map(function (x) {
         return '<span class="p">' + esc(t(x.company)) + '</span> <span class="c">' + S.fmt(x.from) + " → " + S.fmt(x.to) + "</span>" + (x.role ? "\n  " + esc(x.role + (x.team ? " · " + x.team : "") + (x.client ? " · " + x.client : "")) : "");
@@ -250,8 +299,8 @@
     theme: function () { S.toggleTheme(); return '<span class="c">theme = ' + S.theme + "</span>"; }
   };
   /* Opens the visitor's own email app: nothing is sent by the site, so there is nothing for bots to abuse */
-  function mail(text) {
-    var href = "mailto:" + C.email + "?subject=" + encodeURIComponent(u().mailSubject) + (text ? "&body=" + encodeURIComponent(text) : "");
+  function mail(text, subject) {
+    var href = "mailto:" + C.email + "?subject=" + encodeURIComponent(subject || u().mailSubject) + (text ? "&body=" + encodeURIComponent(text) : "");
     window.location.href = href;
     return '<span class="c">' + u().mailOpen + "</span>";
   }
@@ -263,7 +312,7 @@
     if (c === "ls") c = "help";
     if (c === "experiences") c = "experience";
     if (c === "mail") { print(mail(v.replace(/^\s*mail\s*/i, ""))); return; }
-    if (c === "curl" || c === "get") { print(curl(parts.filter(function (x, i) { return i > 0 && x.charAt(0) !== "-"; })[0])); return; }
+    if (c === "curl") { print(curl(v)); return; }
     var f = cmds[c];
     var r = f ? f() : '<span class="n">' + esc(c) + ": " + u().unknown + "</span>";
     if (r) print(r);
@@ -303,8 +352,12 @@
     }).join("") + "</div></section>";
     h += head("education", "/education") + '<div class="edu">' + C.education.map(function (e) { return "<div><h3>" + t(e.title) + "</h3><p>" + t(e.where) + ", " + e.years + "</p></div>"; }).join("") +
       "<div><h3>" + (S.lang === "es" ? "Idiomas" : "Languages") + ' <a class="raw" href="api/languages.json">GET /languages</a></h3><p>' + t(C.languages) + "</p></div></div></section>";
-    h += head("contact", "/contact").replace("<section", '<section class="contact"') + '<p class="big">' + t(C.contactPitch) + '</p><div class="curl"><span class="c"># email</span>\n<br><a href="mailto:' + C.email + '">' + C.email + '</a><br><span class="c"># linkedin</span><br><a href="' + C.links.linkedin + '">' + C.links.linkedin.replace("https://www.", "") + '</a><br><span class="c"># github</span><br><a href="' + C.links.github + '">' + C.links.github.replace("https://", "") + "</a></div></section>";
+    h += head("contact", "/contact").replace("<section", '<section class="contact"') + '<p class="big">' + t(C.contactPitch) + '</p><div class="curl"><span class="c"># email</span>\n<br><a href="mailto:' + C.email + '">' + C.email + '</a><br><span class="c"># linkedin</span><br><a href="' + C.links.linkedin + '">' + C.links.linkedin.replace("https://www.", "") + '</a><br><span class="c"># github</span><br><a href="' + C.links.github + '">' + C.links.github.replace("https://", "") + '</a></div><h3 class="ep post"><span class="m">POST</span>/messages</h3><p class="desc">' + u().postNote + '.</p><div class="curl">' + esc(MSG_EXAMPLE) + '</div><button type="button" class="chip try" id="tryPost">' + u().tryIt + "</button></section>";
     $("docs").innerHTML = h;
+    $("tryPost").addEventListener("click", function () {
+      document.querySelector(".term").scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
+      input.value = MSG_EXAMPLE; input.focus({ preventScroll: true });
+    });
     $("side").innerHTML = "<p>" + U.sections + "</p>" + SECTIONS.map(function (s) { return '<a href="#' + s[0] + '"><b>GET</b>' + s[1] + "</a>"; }).join("");
     spy();
   }
