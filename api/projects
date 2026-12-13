@@ -1,11 +1,11 @@
 {
   "data": [
     {
-      "id": "trailtag",
-      "name": "TrailTag",
-      "description": "An Android app for the mountains, which I build and maintain in my own time.",
+      "id": "tintometro",
+      "name": "Tintómetro",
+      "description": "An Android app and widget that scores shore fishing conditions for squid in Spain from 0 to 10, hour by hour: light and moon, tide, water clarity, swell, wind, sea temperature and pressure. It also suggests the colour and size of the egi lure. No sign-up, and all data comes from public sources (Open-Meteo, Copernicus, OpenStreetMap, EMODnet, IGN).",
       "focus": "dev",
-      "url": "https://github.com/pablogdt/trailtag-android"
+      "url": "https://pablogdt.github.io/tintometro/"
     }
   ],
   "count": 1,
