@@ -5,9 +5,10 @@ window.CONTENT = {
   domain: "pablogomezdeltorno.es",
   location: "Oviedo, Asturias",
   role: { en: "Software Architect", es: "Arquitecto de software" },
+  headline: { en: "Software engineer specialised in API integrations for travel", es: "Ingeniero de software especializado en integración de APIs para turismo" },
   lede: {
-    en: "I connect travel platforms to each other, design the systems that carry those connections, and bring AI into the way teams build software.",
-    es: "Conecto plataformas de viajes entre sí, diseño los sistemas que sostienen esas conexiones y llevo la IA a la forma en que los equipos construyen software."
+    en: "Computer engineering graduate with more than ten years connecting APIs and third-party platforms in travel: hotel, flight, activity, transfer and car rental bookings, and the ancillaries that go with them. I design the architecture behind those integrations, from defining the platform to building it with the team, and I bring AI into the way teams build software. I'm currently a software architect at Diverger, working for Inditex.",
+    es: "Ingeniero técnico en informática con más de diez años integrando APIs y plataformas de terceros del sector turístico: reservas de hoteles, vuelos, actividades, traslados y alquiler de coches, y los servicios complementarios que las acompañan. Diseño la arquitectura que sostiene esas integraciones, desde la definición de la plataforma hasta su construcción con el equipo, y llevo la IA a la forma en que los equipos desarrollan software. Ahora soy arquitecto de software en Diverger, trabajando para Inditex."
   },
   since: 2014,
   email: "pablogdt@gmail.com",
@@ -127,7 +128,7 @@ window.buildApi = function (C, opts) {
   var cur = C.experience[0];
   var R = {};
   R["/me"] = {
-    name: C.name, headline: en(C.role), location: C.location, summary: en(C.lede), building_since: C.since,
+    name: C.name, headline: en(C.headline), location: C.location, summary: en(C.lede), building_since: C.since,
     focus: C.lines.map(function (l) { return { id: l.id, name: en(l.title) }; }),
     current_position: { experience_id: cur.id, company: en(cur.company), role: en(C.role), client: cur.client || null, start_date: cur.from },
     _links: { self: link("/me"), experiences: link("/experiences"), projects: link("/projects"), skills: link("/skills"),

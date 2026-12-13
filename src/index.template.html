@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pablo Gómez del Torno · Software architect</title>
-<meta name="description" content="Software architect in Oviedo, Spain. Travel and mobility integrations, integration platform architecture and AI-assisted engineering.">
+<title>Pablo Gómez del Torno · Software engineer, API integrations for travel</title>
+<meta name="description" content="Software engineer in Oviedo, Spain, specialised in API and third-party platform integrations for travel. Integration platform architecture and AI-assisted engineering. Software architect at Diverger.">
 <meta name="color-scheme" content="light dark">
 <link rel="canonical" href="https://pablogomezdeltorno.es/">
 <meta property="og:type" content="profile">
-<meta property="og:title" content="Pablo Gómez del Torno · Software architect">
-<meta property="og:description" content="Developer, architect and AI-assisted engineering. Travel and mobility integrations since 2014.">
+<meta property="og:title" content="Pablo Gómez del Torno · Software engineer, API integrations for travel">
+<meta property="og:description" content="Software engineer specialised in API integrations for travel since 2014: hotels, flights, activities, transfers and car rental. Integration architecture and AI-assisted engineering.">
 <meta property="og:url" content="https://pablogomezdeltorno.es/">
 <link rel="alternate" type="application/json" href="/api/me.json" title="Profile as JSON">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Pablo Gómez del Torno","jobTitle":"Software Architect","worksFor":{"@type":"Organization","name":"Diverger"},"address":{"@type":"PostalAddress","addressLocality":"Oviedo","addressRegion":"Asturias","addressCountry":"ES"},"alumniOf":"Universidad de Oviedo","sameAs":["https://www.linkedin.com/in/pablogomezdeltorno/","https://github.com/pablogdt"]}</script>
@@ -54,7 +54,8 @@
   /* hero */
   .hero { padding-top: clamp(2rem, 6vw, 4.5rem); }
   .hero h1 { font: 800 clamp(2.2rem, 6.2vw, 4.6rem)/1 var(--mono); letter-spacing: -.04em; margin: 0; }
-  .hero .lede { max-width: 52ch; margin: 1.25rem 0 0; color: var(--muted); font-size: clamp(1.05rem, 1.7vw, 1.25rem); }
+  .hero .tagline { max-width: 36ch; margin: 1.4rem 0 0; font-size: clamp(1.25rem, 2.3vw, 1.6rem); line-height: 1.35; font-weight: 500; }
+  .hero .lede { max-width: 60ch; margin: .8rem 0 0; color: var(--muted); font-size: clamp(1.05rem, 1.7vw, 1.25rem); }
 
   .term { margin-top: 2.5rem; background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; box-shadow: var(--shadow); overflow: hidden; }
   .term-head { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; padding: .7rem 1rem; border-bottom: 1px solid var(--rule); font: 500 .8rem var(--mono); color: var(--muted); }
@@ -155,9 +156,10 @@
 </header>
 
 <main>
-  <noscript><div class="wrap hero"><h1>Pablo Gómez del Torno</h1><p class="lede">Software architect in Oviedo, Spain. Travel and mobility integrations, integration platform architecture and AI-assisted engineering. <a href="mailto:pablogdt@gmail.com">pablogdt@gmail.com</a> · <a href="https://www.linkedin.com/in/pablogomezdeltorno/">LinkedIn</a> · <a href="https://github.com/pablogdt">GitHub</a> · <a href="api/me.json">me.json</a></p></div></noscript>
+  <noscript><div class="wrap hero"><h1>Pablo Gómez del Torno</h1><p class="lede">Software engineer in Oviedo, Spain, specialised in API and third-party platform integrations for travel. Integration platform architecture and AI-assisted engineering. <a href="mailto:pablogdt@gmail.com">pablogdt@gmail.com</a> · <a href="https://www.linkedin.com/in/pablogomezdeltorno/">LinkedIn</a> · <a href="https://github.com/pablogdt">GitHub</a> · <a href="api/me.json">me.json</a></p></div></noscript>
   <div class="wrap hero">
     <h1 id="name"></h1>
+    <p class="tagline" id="tagline"></p>
     <p class="lede" id="lede"></p>
 
     <div class="term" role="region" aria-label="Interactive terminal">
@@ -401,14 +403,15 @@
     var U = u();
     $("handle").textContent = C.handle;
     $("name").textContent = C.name;
-    $("lede").textContent = t(C.role) + ". " + t(C.lede);
+    $("tagline").textContent = t(C.headline) + ".";
+    $("lede").textContent = t(C.lede);
     $("url").textContent = BASE + "/me";
     $("langBtn").textContent = S.lang === "es" ? "EN" : "ES";
     $("langBtn").setAttribute("aria-label", S.lang === "es" ? "Switch to English" : "Cambiar a español");
     $("themeBtn").textContent = U.theme[S.theme];
     $("hint").innerHTML = U.hint + " " + ["help", "experience", "api", "mail", "theme"].map(function (c) { return '<button type="button" data-c="' + c + '">' + c + "</button>"; }).join("");
     $("foot").textContent = U.foot;
-    document.title = C.name + " · " + (S.lang === "es" ? "Arquitecto de software" : "Software architect");
+    document.title = C.name + " · " + (S.lang === "es" ? "Ingeniero de software, integración de APIs para turismo" : "Software engineer, API integrations for travel");
   }
   $("hint").addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; print(promptHTML() + " " + b.dataset.c); run(b.dataset.c); });
   $("langBtn").addEventListener("click", function () { S.setLang(S.lang === "es" ? "en" : "es"); });
