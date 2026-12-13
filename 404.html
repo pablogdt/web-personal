@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>404 · Pablo Gómez del Torno</title>
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+  :root { --bg: #F5F6F8; --surface: #FFFFFF; --text: #172033; --muted: #5A6577; --rule: #DCE1E8; --prompt: #A86A00; --key: #0B7A86; --err: #B4462B; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #0F1724; --surface: #152035; --text: #DCE3EE; --muted: #8E9AB0; --rule: #253350; --prompt: #F0B44C; --key: #62C6D4; --err: #F08A6C; } }
+  [data-theme="light"] { --bg: #F5F6F8; --surface: #FFFFFF; --text: #172033; --muted: #5A6577; --rule: #DCE1E8; --prompt: #A86A00; --key: #0B7A86; --err: #B4462B; }
+  [data-theme="dark"] { --bg: #0F1724; --surface: #152035; --text: #DCE3EE; --muted: #8E9AB0; --rule: #253350; --prompt: #F0B44C; --key: #62C6D4; --err: #F08A6C; }
+  body { margin: 0; min-height: 100svh; display: grid; place-items: center; background: var(--bg); color: var(--text); font: 400 .95rem/1.7 "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace; padding: 1.5rem; }
+  .term { width: min(640px, 100%); background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; overflow: hidden; }
+  .head { display: flex; gap: 1rem; padding: .7rem 1rem; border-bottom: 1px solid var(--rule); color: var(--muted); font-size: .8rem; }
+  .head b { color: var(--err); margin-left: auto; }
+  pre { margin: 0; padding: 1.2rem; white-space: pre-wrap; word-break: break-word; font: inherit; }
+  .p { color: var(--prompt); font-weight: 600; } .e { color: var(--err); } .c { color: var(--muted); }
+  a { color: var(--key); }
+</style>
+<script>try { var t = localStorage.getItem("theme"); if (t) document.documentElement.setAttribute("data-theme", t); } catch (e) {}</script>
+</head>
+<body>
+  <div class="term">
+    <div class="head"><span>GET <span id="path"></span></span><b>404 Not Found</b></div>
+<pre><span class="p">pablogdt@oviedo:~$</span> cd <span id="cmd"></span>
+<span class="e">cd: no such file or directory</span>
+
+<span class="c"># Esta página no existe. / This page doesn't exist.</span>
+<span class="p">pablogdt@oviedo:~$</span> <a id="home" href="/">cd ~</a></pre>
+  </div>
+<script>
+  // On a github.io project site the site lives under /<repo>/; on the custom domain it lives at /
+  var base = /\.github\.io$/.test(location.hostname) ? "/" + location.pathname.split("/")[1] + "/" : "/";
+  document.getElementById("home").href = base;
+  document.querySelector("link[rel=icon]").href = base + "favicon.svg";
+  var p = location.pathname; document.getElementById("path").textContent = p; document.getElementById("cmd").textContent = p;</script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+{
+  "name": "Pablo Gómez del Torno",
+  "role": "Senior Software Engineer",
+  "location": "Oviedo, Asturias",
+  "building_since": 2014,
+  "focus": [
+    "Developer",
+    "Architect",
+    "AI engineering"
+  ],
+  "current": {
+    "company": "lastminute.com",
+    "team": "Ancillaries"
+  },
+  "links": {
+    "github": "https://github.com/pablogdt",
+    "linkedin": "https://www.linkedin.com/in/pablogomezdeltorno/"
+  },
+  "email": "pablogdt@gmail.com"
+}

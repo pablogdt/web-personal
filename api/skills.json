@@ -1,0 +1,46 @@
+{
+  "Languages and frameworks": [
+    "Java",
+    "Kotlin",
+    "Spring Boot",
+    "C# (.NET)",
+    "JavaScript",
+    "Android"
+  ],
+  "Architecture and integration": [
+    "Microservices",
+    "REST",
+    "SOAP",
+    "Kafka",
+    "Redis",
+    "Hazelcast"
+  ],
+  "Cloud and DevOps": [
+    "AWS",
+    "GCP",
+    "Docker",
+    "Kubernetes",
+    "Jenkins",
+    "GitHub Actions",
+    "Maven"
+  ],
+  "Data": [
+    "MySQL",
+    "PostgreSQL",
+    "Oracle",
+    "MongoDB",
+    "JPA"
+  ],
+  "Quality and observability": [
+    "JUnit",
+    "Mockito",
+    "Sonar",
+    "Datadog"
+  ],
+  "AI": [
+    "Claude Code",
+    "Custom Claude skills",
+    "Agentic workflows",
+    "GitHub Copilot"
+  ]
+}

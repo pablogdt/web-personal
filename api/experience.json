@@ -1,0 +1,89 @@
+[
+  {
+    "company": "lastminute.com",
+    "role": "Senior Software Engineer · Ancillaries",
+    "from": "2023-09",
+    "to": null,
+    "domain": "Ancillaries API",
+    "focus": [
+      "dev",
+      "ai"
+    ],
+    "highlights": [
+      "Built the platform that lets API consumers add ancillaries to their trips.",
+      "Java, Kotlin, AWS, MySQL, Redis and Kafka.",
+      "Drove adoption of Claude Code as an AI enablement tool across the company."
+    ]
+  },
+  {
+    "company": "Eccocar",
+    "role": "Senior Software Engineer · Architect · Tech Lead",
+    "from": "2022-01",
+    "to": "2023-08",
+    "domain": "Car rental suppliers",
+    "focus": [
+      "dev",
+      "arch"
+    ],
+    "highlights": [
+      "Analysed and defined a new third-party integration platform for car rental.",
+      "Technical leadership and mentoring for the engineering team."
+    ]
+  },
+  {
+    "company": "atSistemas",
+    "role": "Senior Software Engineer",
+    "from": "2021-03",
+    "to": "2022-01",
+    "domain": "Real-time streams",
+    "focus": [
+      "dev"
+    ],
+    "highlights": [
+      "Real-time data stream processing.",
+      "A new alerting platform for a major retail client."
+    ]
+  },
+  {
+    "company": "Amadeus · Travel IMS",
+    "role": "Senior Software Engineer · Architect · Team Lead",
+    "from": "2017-04",
+    "to": "2021-03",
+    "domain": "Activities, hotels, flights, transfers",
+    "focus": [
+      "dev",
+      "arch"
+    ],
+    "highlights": [
+      "Analysed and defined a new third-party integration platform.",
+      "Connected third-party suppliers across products: activities, hotels, flights and transfers.",
+      "Team lead for a year: delivery, growing the team, coordination with other leads."
+    ]
+  },
+  {
+    "company": "Hotelbeds",
+    "role": "Software Engineer",
+    "from": "2014-06",
+    "to": "2017-03",
+    "domain": "Hotel sales platform",
+    "focus": [
+      "dev"
+    ],
+    "highlights": [
+      "New features for the online sales platform, in a high-transaction environment where performance mattered."
+    ]
+  },
+  {
+    "company": "Before 2014",
+    "role": null,
+    "from": "2008-06",
+    "to": "2014-06",
+    "domain": "Early career",
+    "focus": [
+      "dev"
+    ],
+    "highlights": [
+      "AdMargin (advertising software, backend and frontend), Mecalux (software testing), research on home automation and robotics at the University of Oviedo, and data analysis at HC Energía."
+    ]
+  }
+]
