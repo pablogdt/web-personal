@@ -1,6 +1,6 @@
 {
   "name": "Pablo Gómez del Torno",
-  "role": "Senior Software Engineer",
+  "role": "Software Architect",
   "location": "Oviedo, Asturias",
   "building_since": 2014,
   "focus": [
@@ -9,8 +9,9 @@
     "AI engineering"
   ],
   "current": {
-    "company": "lastminute.com",
-    "team": "Ancillaries"
+    "company": "Diverger",
+    "role": "Software Architect",
+    "client": "Inditex"
   },
   "links": {
     "github": "https://github.com/pablogdt",

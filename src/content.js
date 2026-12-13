@@ -4,7 +4,7 @@ window.CONTENT = {
   handle: "pablogdt",
   domain: "pablogomezdeltorno.es",
   location: "Oviedo, Asturias",
-  role: { en: "Senior Software Engineer", es: "Senior Software Engineer" },
+  role: { en: "Software Architect", es: "Arquitecto de software" },
   lede: {
     en: "I connect travel platforms to each other, design the systems that carry those connections, and bring AI into the way teams build software.",
     es: "Conecto plataformas de viajes entre sí, diseño los sistemas que sostienen esas conexiones y llevo la IA a la forma en que los equipos construyen software."
@@ -21,16 +21,22 @@ window.CONTENT = {
       text: { en: "Java and Kotlin on the JVM for over ten years: high-transaction booking at Hotelbeds, the ancillaries platform at lastminute.com.",
               es: "Más de diez años con Java y Kotlin sobre la JVM: reservas de alto volumen en Hotelbeds y la plataforma de ancillaries de lastminute.com." } },
     { id: "arch", title: { en: "Architect", es: "Arquitecto" },
-      text: { en: "Defined third-party integration platforms at Amadeus and at Eccocar, and led the teams that built them.",
-              es: "Definí plataformas de integración con terceros en Amadeus y en Eccocar, y lideré a los equipos que las construyeron." } },
+      text: { en: "Software architect at Diverger, working for Inditex. Before that, I defined third-party integration platforms at Amadeus and Eccocar and led the teams that built them.",
+              es: "Arquitecto de software en Diverger, trabajando para Inditex. Antes definí plataformas de integración con terceros en Amadeus y en Eccocar, y lideré a los equipos que las construyeron." } },
     { id: "ai", title: { en: "AI engineering", es: "Ingeniería con IA" },
       text: { en: "Drove Claude Code adoption across lastminute.com engineering. In my own projects, an agent turns GitHub issues into branches and pull requests.",
               es: "Impulsé la adopción de Claude Code en la ingeniería de lastminute.com. En mis proyectos, un agente convierte issues de GitHub en ramas y pull requests." } }
   ],
 
   experience: [
+    { id: "diverger", company: "Diverger", role: "Software Architect · Inditex", client: "Inditex",
+      from: "2026-10", to: null, tags: ["dev", "arch"],
+      domain: { en: "Software architecture for Inditex", es: "Arquitectura de software para Inditex" },
+      bullets: {
+        en: ["Software architect at Diverger, working for Inditex."],
+        es: ["Arquitecto de software en Diverger, trabajando para Inditex."] } },
     { id: "lastminute", company: "lastminute.com", role: "Senior Software Engineer · Ancillaries",
-      from: "2023-09", to: null, tags: ["dev", "ai"],
+      from: "2023-09", to: "2026-08", tags: ["dev", "ai"],
       domain: { en: "Ancillaries API", es: "API de ancillaries" },
       bullets: {
         en: ["Built the platform that lets API consumers add ancillaries to their trips.",
@@ -47,12 +53,12 @@ window.CONTENT = {
              "Technical leadership and mentoring for the engineering team."],
         es: ["Análisis y definición de una nueva plataforma de integración con terceros para alquiler de coches.",
              "Liderazgo técnico y mentoring del equipo de ingeniería."] } },
-    { id: "atsistemas", company: "atSistemas", role: "Senior Software Engineer",
+    { id: "atsistemas", company: { en: "knowmad mood (then atSistemas)", es: "knowmad mood (entonces atSistemas)" }, role: "Senior Software Engineer · Inditex", client: "Inditex",
       from: "2021-03", to: "2022-01", tags: ["dev"],
-      domain: { en: "Real-time streams", es: "Streams en tiempo real" },
+      domain: { en: "Real-time streams for Inditex", es: "Streams en tiempo real para Inditex" },
       bullets: {
-        en: ["Real-time data stream processing.", "A new alerting platform for a major retail client."],
-        es: ["Procesamiento de flujos de datos en tiempo real.", "Nueva plataforma de alertas para un gran cliente de retail."] } },
+        en: ["Real-time data stream processing for Inditex.", "A new alerting platform for Inditex."],
+        es: ["Procesamiento de flujos de datos en tiempo real para Inditex.", "Nueva plataforma de alertas para Inditex."] } },
     { id: "amadeus", company: "Amadeus · Travel IMS", role: "Senior Software Engineer · Architect · Team Lead",
       from: "2017-04", to: "2021-03", tags: ["dev", "arch"],
       domain: { en: "Activities, hotels, flights, transfers", es: "Actividades, hoteles, vuelos, traslados" },
@@ -93,7 +99,7 @@ window.CONTENT = {
   ],
 
   tools: [
-    { tag: "dev",  title: { en: "Languages and frameworks", es: "Lenguajes y frameworks" }, items: ["Java", "Kotlin", "Spring Boot", "C# (.NET)", "JavaScript", "Android"] },
+    { tag: "dev",  title: { en: "Languages and frameworks", es: "Lenguajes y frameworks" }, items: ["Java", "Kotlin", "Spring Boot", "JavaScript", "Android"] },
     { tag: "arch", title: { en: "Architecture and integration", es: "Arquitectura e integración" }, items: ["Microservices", "REST", "SOAP", "Kafka", "Redis", "Hazelcast"] },
     { tag: "arch", title: { en: "Cloud and DevOps", es: "Cloud y DevOps" }, items: ["AWS", "GCP", "Docker", "Kubernetes", "Jenkins", "GitHub Actions", "Maven"] },
     { tag: "dev",  title: { en: "Data", es: "Datos" }, items: ["MySQL", "PostgreSQL", "Oracle", "MongoDB", "JPA"] },

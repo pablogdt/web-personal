@@ -1,9 +1,25 @@
 [
   {
+    "company": "Diverger",
+    "role": "Software Architect · Inditex",
+    "client": "Inditex",
+    "from": "2026-10",
+    "to": null,
+    "domain": "Software architecture for Inditex",
+    "focus": [
+      "dev",
+      "arch"
+    ],
+    "highlights": [
+      "Software architect at Diverger, working for Inditex."
+    ]
+  },
+  {
     "company": "lastminute.com",
     "role": "Senior Software Engineer · Ancillaries",
+    "client": null,
     "from": "2023-09",
-    "to": null,
+    "to": "2026-08",
     "domain": "Ancillaries API",
     "focus": [
       "dev",
@@ -18,6 +34,7 @@
   {
     "company": "Eccocar",
     "role": "Senior Software Engineer · Architect · Tech Lead",
+    "client": null,
     "from": "2022-01",
     "to": "2023-08",
     "domain": "Car rental suppliers",
@@ -31,22 +48,24 @@
     ]
   },
   {
-    "company": "atSistemas",
-    "role": "Senior Software Engineer",
+    "company": "knowmad mood (then atSistemas)",
+    "role": "Senior Software Engineer · Inditex",
+    "client": "Inditex",
     "from": "2021-03",
     "to": "2022-01",
-    "domain": "Real-time streams",
+    "domain": "Real-time streams for Inditex",
     "focus": [
       "dev"
     ],
     "highlights": [
-      "Real-time data stream processing.",
-      "A new alerting platform for a major retail client."
+      "Real-time data stream processing for Inditex.",
+      "A new alerting platform for Inditex."
     ]
   },
   {
     "company": "Amadeus · Travel IMS",
     "role": "Senior Software Engineer · Architect · Team Lead",
+    "client": null,
     "from": "2017-04",
     "to": "2021-03",
     "domain": "Activities, hotels, flights, transfers",
@@ -63,6 +82,7 @@
   {
     "company": "Hotelbeds",
     "role": "Software Engineer",
+    "client": null,
     "from": "2014-06",
     "to": "2017-03",
     "domain": "Hotel sales platform",
@@ -76,6 +96,7 @@
   {
     "company": "Before 2014",
     "role": null,
+    "client": null,
     "from": "2008-06",
     "to": "2014-06",
     "domain": "Early career",

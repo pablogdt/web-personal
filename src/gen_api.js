@@ -12,11 +12,11 @@ const api = {
   me: {
     name: C.name, role: en(C.role), location: C.location, building_since: C.since,
     focus: C.lines.map((l) => en(l.title)),
-    current: { company: C.experience[0].company, team: "Ancillaries" },
+    current: { company: en(C.experience[0].company), role: en(C.role), client: C.experience[0].client },
     links: { github: C.links.github, linkedin: C.links.linkedin }, email: C.email
   },
   experience: C.experience.map((x) => ({
-    company: en(x.company), role: x.role || null, from: x.from, to: x.to, domain: en(x.domain), focus: x.tags, highlights: en(x.bullets)
+    company: en(x.company), role: x.role || null, client: x.client || null, from: x.from, to: x.to, domain: en(x.domain), focus: x.tags, highlights: en(x.bullets)
   })),
   projects: C.projects.map((p) => ({ id: p.id, title: en(p.title), description: en(p.text), url: p.link, focus: p.tag })),
   skills: Object.fromEntries(C.tools.map((g) => [en(g.title), g.items.map(en)])),
