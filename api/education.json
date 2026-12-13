@@ -1,15 +1,22 @@
 {
-  "degrees": [
+  "data": [
     {
-      "title": "MSc in Web Engineering",
+      "id": "msc-in-web-engineering",
+      "degree": "MSc in Web Engineering",
       "institution": "University of Oviedo",
-      "years": "2009 – 2011"
+      "start_year": 2009,
+      "end_year": 2011
     },
     {
-      "title": "Computer Systems Engineering",
+      "id": "computer-systems-engineering",
+      "degree": "Computer Systems Engineering",
       "institution": "University of Oviedo",
-      "years": "2003 – 2008"
+      "start_year": 2003,
+      "end_year": 2008
     }
   ],
-  "languages": "Spanish, native. English, C1 (Cambridge First Certificate)."
+  "count": 2,
+  "_links": {
+    "self": "https://pablogomezdeltorno.es/api/education"
+  }
 }

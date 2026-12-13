@@ -29,13 +29,13 @@ window.CONTENT = {
   ],
 
   experience: [
-    { id: "diverger", company: "Diverger", role: "Software Architect · Inditex", client: "Inditex",
+    { id: "diverger", company: "Diverger", role: "Software Architect", client: "Inditex",
       from: "2026-10", to: null, tags: ["dev", "arch"],
       domain: { en: "Software architecture for Inditex", es: "Arquitectura de software para Inditex" },
       bullets: {
         en: ["Software architect at Diverger, working for Inditex."],
         es: ["Arquitecto de software en Diverger, trabajando para Inditex."] } },
-    { id: "lastminute", company: "lastminute.com", role: "Senior Software Engineer · Ancillaries",
+    { id: "lastminute", company: "lastminute.com", role: "Senior Software Engineer", team: "Ancillaries",
       from: "2023-09", to: "2026-08", tags: ["dev", "ai"],
       domain: { en: "Ancillaries API", es: "API de ancillaries" },
       bullets: {
@@ -53,7 +53,7 @@ window.CONTENT = {
              "Technical leadership and mentoring for the engineering team."],
         es: ["Análisis y definición de una nueva plataforma de integración con terceros para alquiler de coches.",
              "Liderazgo técnico y mentoring del equipo de ingeniería."] } },
-    { id: "atsistemas", company: { en: "knowmad mood (then atSistemas)", es: "knowmad mood (entonces atSistemas)" }, role: "Senior Software Engineer · Inditex", client: "Inditex",
+    { id: "atsistemas", company: { en: "knowmad mood (then atSistemas)", es: "knowmad mood (entonces atSistemas)" }, role: "Senior Software Engineer", client: "Inditex",
       from: "2021-03", to: "2022-01", tags: ["dev"],
       domain: { en: "Real-time streams for Inditex", es: "Streams en tiempo real para Inditex" },
       bullets: {
@@ -75,7 +75,7 @@ window.CONTENT = {
       bullets: {
         en: ["New features for the online sales platform, in a high-transaction environment where performance mattered."],
         es: ["Nuevas funcionalidades para la plataforma de venta online, en un entorno de alto volumen de transacciones donde el rendimiento importaba."] } },
-    { id: "early", company: { en: "Before 2014", es: "Antes de 2014" }, role: "",
+    { id: "early", company: { en: "Before 2014", es: "Antes de 2014" }, role: "", companies: ["AdMargin", "Mecalux", "University of Oviedo", "HC Energía"],
       from: "2008-06", to: "2014-06", tags: ["dev"], early: true,
       domain: { en: "Early career", es: "Primeros años" },
       bullets: {
@@ -112,11 +112,48 @@ window.CONTENT = {
     { title: { en: "Computer Systems Engineering", es: "Ingeniería Técnica en Informática de Sistemas" }, where: { en: "University of Oviedo", es: "Universidad de Oviedo" }, years: "2003 – 2008" }
   ],
   languages: { en: "Spanish, native. English, C1 (Cambridge First Certificate).", es: "Español, nativo. Inglés, C1 (Cambridge First Certificate)." },
+  languageList: [
+    { code: "es", name: "Spanish", level: "native" },
+    { code: "en", name: "English", level: "C1", certificate: "Cambridge First Certificate" }
+  ],
 
   contactPitch: {
     en: "Working on travel integrations, platform architecture or AI in your engineering team? Write to me.",
     es: "¿Integraciones de viajes, arquitectura de plataformas o IA en tu equipo de ingeniería? Escríbeme."
   }
+};
+
+/* The public JSON API (served from /api by GitHub Pages and shown in the terminal).
+   One builder, used both by the page and by gen_api.js, so both always return the same representation.
+   Resources are nouns, collections are plural, every item has an id, keys are snake_case and dates ISO 8601. */
+window.buildApi = function (C) {
+  var en = function (v) { return v && typeof v === "object" && !Array.isArray(v) && ("en" in v) ? v.en : v; };
+  var slug = function (s) { return String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); };
+  var base = "https://" + C.domain + "/api";
+  var link = function (p) { return base + p; };
+  var list = function (p, data) { return { data: data, count: data.length, _links: { self: link(p) } }; };
+  var cur = C.experience[0];
+  var R = {};
+  R["/me"] = {
+    name: C.name, headline: en(C.role), location: C.location, summary: en(C.lede), building_since: C.since,
+    focus: C.lines.map(function (l) { return { id: l.id, name: en(l.title) }; }),
+    current_position: { experience_id: cur.id, company: en(cur.company), role: en(C.role), client: cur.client || null, start_date: cur.from },
+    _links: { self: link("/me"), experiences: link("/experiences"), projects: link("/projects"), skills: link("/skills"),
+              education: link("/education"), languages: link("/languages"), contact: link("/contact") }
+  };
+  R["/experiences"] = list("/experiences", C.experience.map(function (x) {
+    return { id: x.id, company: x.companies ? x.companies.join(", ") : en(x.company), role: x.role || null, team: x.team || null, client: x.client || null,
+      start_date: x.from, end_date: x.to, current: !x.to, domain: en(x.domain), focus: x.tags, highlights: en(x.bullets) };
+  }));
+  R["/projects"] = list("/projects", C.projects.map(function (p) { return { id: p.id, name: en(p.title), description: en(p.text), focus: p.tag, url: p.link }; }));
+  R["/skills"] = list("/skills", C.tools.map(function (g) { return { id: slug(en(g.title)), name: en(g.title), focus: g.tag, items: g.items.map(en) }; }));
+  R["/education"] = list("/education", C.education.map(function (e) {
+    var y = e.years.match(/\d{4}/g);
+    return { id: slug(en(e.title)), degree: en(e.title), institution: en(e.where), start_year: +y[0], end_year: +y[1] };
+  }));
+  R["/languages"] = list("/languages", C.languageList.map(function (l) { return { id: l.code, name: l.name, level: l.level, certificate: l.certificate || null }; }));
+  R["/contact"] = { email: C.email, linkedin: C.links.linkedin, github: C.links.github, _links: { self: link("/contact"), me: link("/me") } };
+  return { base: base, resources: R };
 };
 
 /* Shared helpers: language + theme, persisted per visitor. */

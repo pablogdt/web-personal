@@ -1,0 +1,20 @@
+{
+  "data": [
+    {
+      "id": "es",
+      "name": "Spanish",
+      "level": "native",
+      "certificate": null
+    },
+    {
+      "id": "en",
+      "name": "English",
+      "level": "C1",
+      "certificate": "Cambridge First Certificate"
+    }
+  ],
+  "count": 2,
+  "_links": {
+    "self": "https://pablogomezdeltorno.es/api/languages"
+  }
+}

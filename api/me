@@ -1,0 +1,37 @@
+{
+  "name": "Pablo Gómez del Torno",
+  "headline": "Software Architect",
+  "location": "Oviedo, Asturias",
+  "summary": "I connect travel platforms to each other, design the systems that carry those connections, and bring AI into the way teams build software.",
+  "building_since": 2014,
+  "focus": [
+    {
+      "id": "dev",
+      "name": "Developer"
+    },
+    {
+      "id": "arch",
+      "name": "Architect"
+    },
+    {
+      "id": "ai",
+      "name": "AI engineering"
+    }
+  ],
+  "current_position": {
+    "experience_id": "diverger",
+    "company": "Diverger",
+    "role": "Software Architect",
+    "client": "Inditex",
+    "start_date": "2026-10"
+  },
+  "_links": {
+    "self": "https://pablogomezdeltorno.es/api/me",
+    "experiences": "https://pablogomezdeltorno.es/api/experiences",
+    "projects": "https://pablogomezdeltorno.es/api/projects",
+    "skills": "https://pablogomezdeltorno.es/api/skills",
+    "education": "https://pablogomezdeltorno.es/api/education",
+    "languages": "https://pablogomezdeltorno.es/api/languages",
+    "contact": "https://pablogomezdeltorno.es/api/contact"
+  }
+}

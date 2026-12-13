@@ -113,6 +113,8 @@
 
   .edu { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.25rem 2rem; }
   .edu h3 { margin: 0; font: 600 1rem var(--sans); }
+  .edu h3 .raw { margin-left: .5rem; font: 600 .75rem var(--mono); color: var(--muted); }
+  .edu h3 .raw:hover { color: var(--key); }
   .edu p { margin: .15rem 0 0; color: var(--muted); font-size: .95rem; }
 
   .contact .big { font-size: clamp(1.3rem, 2.6vw, 1.75rem); line-height: 1.35; max-width: 34ch; margin: 0 0 1.5rem; }
@@ -179,20 +181,20 @@
 (function () {
   var S = window.SITE, C = S.C, t = S.t, esc = S.esc, $ = function (id) { return document.getElementById(id); };
   var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var API = "https://" + C.domain + "/api";
+  var API = window.buildApi(C), BASE = API.base, R = API.resources;
 
   var UI = {
     en: { theme: { dark: "light", light: "dark" }, hint: "Try:", typeHere: "type a command", sections: "Endpoints",
           me: "Who I am and what I do", experience: "Where I've worked, newest first", projects: "Things I build in my own time",
           skills: "Tools I work with", education: "Education and languages", contact: "Get in touch",
           unknown: "command not found. Type help.", copied: "Email copied", palette: "Type a command or section…",
-          help: [["help", "list commands"], ["whoami", "short profile"], ["experience", "career, newest first"], ["skills", "toolbox"], ["projects", "side projects"], ["contact", "how to reach me"], ["open github|linkedin", "open a profile"], ["lang en|es", "switch language"], ["theme", "toggle light/dark"], ["clear", "clear the screen"]],
+          help: [["help", "list commands"], ["api", "list API endpoints"], ["curl /<resource>", "call the API, e.g. curl /experiences"], ["whoami", "short profile"], ["experience", "career, newest first"], ["skills", "toolbox"], ["projects", "side projects"], ["contact", "how to reach me"], ["open github|linkedin", "open a profile"], ["lang en|es", "switch language"], ["theme", "toggle light/dark"], ["clear", "clear the screen"]],
           foot: "Hand-written HTML. Hosted on GitHub Pages. Press Ctrl K to navigate." },
     es: { theme: { dark: "claro", light: "oscuro" }, hint: "Prueba:", typeHere: "escribe un comando", sections: "Endpoints",
           me: "Quién soy y a qué me dedico", experience: "Dónde he trabajado, de lo más reciente a lo más antiguo", projects: "Lo que construyo en mi tiempo libre",
           skills: "Herramientas con las que trabajo", education: "Formación e idiomas", contact: "Contacto",
           unknown: "comando no encontrado. Escribe help.", copied: "Email copiado", palette: "Escribe un comando o sección…",
-          help: [["help", "lista de comandos"], ["whoami", "perfil breve"], ["experience", "trayectoria, lo más reciente primero"], ["skills", "herramientas"], ["projects", "proyectos propios"], ["contact", "cómo contactarme"], ["open github|linkedin", "abrir un perfil"], ["lang en|es", "cambiar idioma"], ["theme", "cambiar claro/oscuro"], ["clear", "limpiar la pantalla"]],
+          help: [["help", "lista de comandos"], ["api", "lista de endpoints de la API"], ["curl /<recurso>", "llama a la API, p. ej. curl /experiences"], ["whoami", "perfil breve"], ["experience", "trayectoria, lo más reciente primero"], ["skills", "herramientas"], ["projects", "proyectos propios"], ["contact", "cómo contactarme"], ["open github|linkedin", "abrir un perfil"], ["lang en|es", "cambiar idioma"], ["theme", "cambiar claro/oscuro"], ["clear", "limpiar la pantalla"]],
           foot: "HTML escrito a mano. Alojado en GitHub Pages. Pulsa Ctrl K para navegar." }
   };
   function u() { return UI[S.lang]; }
@@ -207,11 +209,17 @@
     if (v === null) return '<span class="n">null</span>';
     return '<span class="s">"' + esc(v) + '"</span>';
   }
-  function me() {
-    return { name: C.name, role: t(C.role), location: C.location, building_since: C.since,
-      focus: C.lines.map(function (l) { return t(l.title); }),
-      current: { company: t(C.experience[0].company), role: t(C.role), client: C.experience[0].client },
-      links: { github: C.links.github, linkedin: C.links.linkedin }, email: C.email };
+  /* "curl /experiences", "curl experiences" or the full URL all resolve to the same resource */
+  function resolve(arg) {
+    var p = String(arg || "").replace(/^https?:\/\/[^/]+/, "").replace(/^\/?api/, "").replace(/\.json$/, "").replace(/\/+$/, "");
+    if (p.charAt(0) !== "/") p = "/" + p;
+    return p;
+  }
+  function curl(arg) {
+    var p = resolve(arg), body = R[p];
+    if (!arg) return '<span class="n">curl: try curl /me</span>';
+    if (body) return json(body);
+    return json({ error: { status: 404, code: "not_found", message: "No resource at " + p, resources: Object.keys(R) } });
   }
 
   /* ---------- terminal ---------- */
@@ -228,15 +236,16 @@
   }
   var cmds = {
     help: function () { return u().help.map(function (h) { return '<span class="k">' + (h[0] + "                      ").slice(0, 22) + "</span>" + '<span class="c">' + h[1] + "</span>"; }).join("\n"); },
-    whoami: function () { return json(me()); },
+    whoami: function () { return json(R["/me"]); },
+    api: function () { return '<span class="c"># ' + BASE + "</span>\n" + Object.keys(R).map(function (p) { return '<span class="k">GET</span> ' + p; }).join("\n"); },
     experience: function () {
       return C.experience.map(function (x) {
-        return '<span class="p">' + esc(t(x.company)) + '</span> <span class="c">' + S.fmt(x.from) + " → " + S.fmt(x.to) + "</span>" + (x.role ? "\n  " + esc(x.role) : "");
+        return '<span class="p">' + esc(t(x.company)) + '</span> <span class="c">' + S.fmt(x.from) + " → " + S.fmt(x.to) + "</span>" + (x.role ? "\n  " + esc(x.role + (x.team ? " · " + x.team : "") + (x.client ? " · " + x.client : "")) : "");
       }).join("\n");
     },
-    skills: function () { var o = {}; C.tools.forEach(function (g) { o[t(g.title)] = g.items.map(t); }); return json(o); },
+    skills: function () { return json(R["/skills"]); },
     projects: function () { return C.projects.map(function (p) { return '<span class="p">' + esc(t(p.title)) + "</span>\n  " + esc(t(p.text)) + '\n  <a href="' + p.link + '">' + p.link + "</a>"; }).join("\n\n"); },
-    contact: function () { return json({ email: C.email, linkedin: C.links.linkedin, github: C.links.github }); },
+    contact: function () { return json(R["/contact"]); },
     clear: function () { while (out.children.length > 1) out.removeChild(out.firstChild); return null; },
     theme: function () { S.toggleTheme(); return '<span class="c">theme = ' + S.theme + "</span>"; }
   };
@@ -246,6 +255,8 @@
     if (c === "lang" && (parts[1] === "en" || parts[1] === "es")) { S.setLang(parts[1]); print('<span class="c">lang = ' + parts[1] + "</span>"); return; }
     if (c === "open" && C.links[parts[1]]) { window.open(C.links[parts[1]], "_blank", "noopener"); return; }
     if (c === "ls") c = "help";
+    if (c === "experiences") c = "experience";
+    if (c === "curl" || c === "get") { print(curl(parts.filter(function (x, i) { return i > 0 && x.charAt(0) !== "-"; })[0])); return; }
     var f = cmds[c];
     var r = f ? f() : '<span class="n">' + esc(c) + ": " + u().unknown + "</span>";
     if (r) print(r);
@@ -253,8 +264,8 @@
 
   function boot() {
     out.innerHTML = ""; newInput();
-    var cmd = "curl -s " + API + "/me.json";
-    var body = json(me());
+    var cmd = "curl -s " + BASE + "/me";
+    var body = json(R["/me"]);
     if (reduce) { print(promptHTML() + " " + cmd); print(body); return; }
     var pre = document.createElement("pre"); out.insertBefore(pre, input.parentNode);
     input.parentNode.style.visibility = "hidden";
@@ -268,23 +279,23 @@
   out.addEventListener("click", function () { if (window.getSelection().toString() === "") input && input.focus({ preventScroll: true }); });
 
   /* ---------- docs ---------- */
-  var SECTIONS = [["me", "/me"], ["experience", "/experience"], ["projects", "/projects"], ["skills", "/skills"], ["education", "/education"], ["contact", "/contact"]];
+  var SECTIONS = [["me", "/me"], ["experience", "/experiences"], ["projects", "/projects"], ["skills", "/skills"], ["education", "/education"], ["contact", "/contact"]];
   function renderDocs() {
     var U = u(), h = "";
-    function head(id, path) { return '<section id="' + id + '"><h2 class="ep"><span class="m">GET</span>' + path + '<a class="raw" href="api/' + id + '.json">.json</a></h2><p class="desc">' + U[id] + "</p>"; }
+    function head(id, path) { return '<section id="' + id + '"><h2 class="ep"><span class="m">GET</span>' + path + '<a class="raw" href="api' + path + '.json">.json</a></h2><p class="desc">' + U[id] + "</p>"; }
     h += head("me", "/me") + '<div class="lines3">' + C.lines.map(function (l) { return '<div class="ln ' + l.id + '"><h3>' + t(l.title) + "</h3><p>" + t(l.text) + "</p></div>"; }).join("") + "</div></section>";
-    h += head("experience", "/experience") + '<ol class="xp">' + C.experience.map(function (x) {
-      return "<li><h3>" + esc(t(x.company)) + '</h3><div class="meta">' + (x.role ? "<span>" + esc(x.role) + "</span>" : "") + "<span>" + S.fmt(x.from) + " – " + S.fmt(x.to) + '</span><span class="tags">' +
+    h += head("experience", "/experiences") + '<ol class="xp">' + C.experience.map(function (x) {
+      return "<li><h3>" + esc(t(x.company)) + '</h3><div class="meta">' + (x.role ? "<span>" + esc(x.role + (x.team ? " · " + x.team : "") + (x.client ? " · " + x.client : "")) + "</span>" : "") + "<span>" + S.fmt(x.from) + " – " + S.fmt(x.to) + '</span><span class="tags">' +
         x.tags.map(function (g) { return '<span class="tag ' + g + '">' + g + "</span>"; }).join("") + "</span></div><ul>" + t(x.bullets).map(function (b) { return "<li>" + esc(b) + "</li>"; }).join("") + "</ul></li>";
     }).join("") + "</ol></section>";
     h += head("projects", "/projects") + '<div class="proj">' + C.projects.map(function (p) {
-      return '<article class="card ' + p.tag + '"><div class="path">/projects/' + p.id + "</div><h3>" + esc(t(p.title)) + "</h3><p>" + esc(t(p.text)) + '</p><a href="' + p.link + '">' + t(p.linkText) + "</a></article>";
+      return '<article class="card ' + p.tag + '"><div class="path">id: ' + p.id + "</div><h3>" + esc(t(p.title)) + "</h3><p>" + esc(t(p.text)) + '</p><a href="' + p.link + '">' + t(p.linkText) + "</a></article>";
     }).join("") + "</div></section>";
     h += head("skills", "/skills") + '<div class="tools">' + C.tools.map(function (g) {
       return '<div class="' + g.tag + '"><h3>' + t(g.title) + "</h3><ul>" + g.items.map(function (i) { return "<li>" + esc(t(i)) + "</li>"; }).join("") + "</ul></div>";
     }).join("") + "</div></section>";
     h += head("education", "/education") + '<div class="edu">' + C.education.map(function (e) { return "<div><h3>" + t(e.title) + "</h3><p>" + t(e.where) + ", " + e.years + "</p></div>"; }).join("") +
-      "<div><h3>" + (S.lang === "es" ? "Idiomas" : "Languages") + "</h3><p>" + t(C.languages) + "</p></div></div></section>";
+      "<div><h3>" + (S.lang === "es" ? "Idiomas" : "Languages") + ' <a class="raw" href="api/languages.json">GET /languages</a></h3><p>' + t(C.languages) + "</p></div></div></section>";
     h += head("contact", "/contact").replace("<section", '<section class="contact"') + '<p class="big">' + t(C.contactPitch) + '</p><div class="curl"><span class="c"># email</span>\n<br><a href="mailto:' + C.email + '">' + C.email + '</a><br><span class="c"># linkedin</span><br><a href="' + C.links.linkedin + '">' + C.links.linkedin.replace("https://www.", "") + '</a><br><span class="c"># github</span><br><a href="' + C.links.github + '">' + C.links.github.replace("https://", "") + "</a></div></section>";
     $("docs").innerHTML = h;
     $("side").innerHTML = "<p>" + U.sections + "</p>" + SECTIONS.map(function (s) { return '<a href="#' + s[0] + '"><b>GET</b>' + s[1] + "</a>"; }).join("");
@@ -342,7 +353,7 @@
     $("handle").textContent = C.handle;
     $("name").textContent = C.name;
     $("lede").textContent = t(C.role) + ". " + t(C.lede);
-    $("url").textContent = API + "/me.json";
+    $("url").textContent = BASE + "/me";
     $("langBtn").textContent = S.lang === "es" ? "EN" : "ES";
     $("langBtn").setAttribute("aria-label", S.lang === "es" ? "Switch to English" : "Cambiar a español");
     $("themeBtn").textContent = U.theme[S.theme];

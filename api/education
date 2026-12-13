@@ -1,0 +1,22 @@
+{
+  "data": [
+    {
+      "id": "msc-in-web-engineering",
+      "degree": "MSc in Web Engineering",
+      "institution": "University of Oviedo",
+      "start_year": 2009,
+      "end_year": 2011
+    },
+    {
+      "id": "computer-systems-engineering",
+      "degree": "Computer Systems Engineering",
+      "institution": "University of Oviedo",
+      "start_year": 2003,
+      "end_year": 2008
+    }
+  ],
+  "count": 2,
+  "_links": {
+    "self": "https://pablogomezdeltorno.es/api/education"
+  }
+}

@@ -1,45 +1,81 @@
 {
-  "Languages and frameworks": [
-    "Java",
-    "Kotlin",
-    "Spring Boot",
-    "JavaScript",
-    "Android"
+  "data": [
+    {
+      "id": "languages-and-frameworks",
+      "name": "Languages and frameworks",
+      "focus": "dev",
+      "items": [
+        "Java",
+        "Kotlin",
+        "Spring Boot",
+        "JavaScript",
+        "Android"
+      ]
+    },
+    {
+      "id": "architecture-and-integration",
+      "name": "Architecture and integration",
+      "focus": "arch",
+      "items": [
+        "Microservices",
+        "REST",
+        "SOAP",
+        "Kafka",
+        "Redis",
+        "Hazelcast"
+      ]
+    },
+    {
+      "id": "cloud-and-devops",
+      "name": "Cloud and DevOps",
+      "focus": "arch",
+      "items": [
+        "AWS",
+        "GCP",
+        "Docker",
+        "Kubernetes",
+        "Jenkins",
+        "GitHub Actions",
+        "Maven"
+      ]
+    },
+    {
+      "id": "data",
+      "name": "Data",
+      "focus": "dev",
+      "items": [
+        "MySQL",
+        "PostgreSQL",
+        "Oracle",
+        "MongoDB",
+        "JPA"
+      ]
+    },
+    {
+      "id": "quality-and-observability",
+      "name": "Quality and observability",
+      "focus": "dev",
+      "items": [
+        "JUnit",
+        "Mockito",
+        "Sonar",
+        "Datadog"
+      ]
+    },
+    {
+      "id": "ai",
+      "name": "AI",
+      "focus": "ai",
+      "items": [
+        "Claude Code",
+        "Custom Claude skills",
+        "Agentic workflows",
+        "GitHub Copilot"
+      ]
+    }
   ],
-  "Architecture and integration": [
-    "Microservices",
-    "REST",
-    "SOAP",
-    "Kafka",
-    "Redis",
-    "Hazelcast"
-  ],
-  "Cloud and DevOps": [
-    "AWS",
-    "GCP",
-    "Docker",
-    "Kubernetes",
-    "Jenkins",
-    "GitHub Actions",
-    "Maven"
-  ],
-  "Data": [
-    "MySQL",
-    "PostgreSQL",
-    "Oracle",
-    "MongoDB",
-    "JPA"
-  ],
-  "Quality and observability": [
-    "JUnit",
-    "Mockito",
-    "Sonar",
-    "Datadog"
-  ],
-  "AI": [
-    "Claude Code",
-    "Custom Claude skills",
-    "Agentic workflows",
-    "GitHub Copilot"
-  ]
+  "count": 6,
+  "_links": {
+    "self": "https://pablogomezdeltorno.es/api/skills"
+  }
 }

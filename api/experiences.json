@@ -1,0 +1,137 @@
+{
+  "data": [
+    {
+      "id": "diverger",
+      "company": "Diverger",
+      "role": "Software Architect",
+      "team": null,
+      "client": "Inditex",
+      "start_date": "2026-10",
+      "end_date": null,
+      "current": true,
+      "domain": "Software architecture for Inditex",
+      "focus": [
+        "dev",
+        "arch"
+      ],
+      "highlights": [
+        "Software architect at Diverger, working for Inditex."
+      ]
+    },
+    {
+      "id": "lastminute",
+      "company": "lastminute.com",
+      "role": "Senior Software Engineer",
+      "team": "Ancillaries",
+      "client": null,
+      "start_date": "2023-09",
+      "end_date": "2026-08",
+      "current": false,
+      "domain": "Ancillaries API",
+      "focus": [
+        "dev",
+        "ai"
+      ],
+      "highlights": [
+        "Built the platform that lets API consumers add ancillaries to their trips.",
+        "Java, Kotlin, AWS, MySQL, Redis and Kafka.",
+        "Drove adoption of Claude Code as an AI enablement tool across the company."
+      ]
+    },
+    {
+      "id": "eccocar",
+      "company": "Eccocar",
+      "role": "Senior Software Engineer · Architect · Tech Lead",
+      "team": null,
+      "client": null,
+      "start_date": "2022-01",
+      "end_date": "2023-08",
+      "current": false,
+      "domain": "Car rental suppliers",
+      "focus": [
+        "dev",
+        "arch"
+      ],
+      "highlights": [
+        "Analysed and defined a new third-party integration platform for car rental.",
+        "Technical leadership and mentoring for the engineering team."
+      ]
+    },
+    {
+      "id": "atsistemas",
+      "company": "knowmad mood (then atSistemas)",
+      "role": "Senior Software Engineer",
+      "team": null,
+      "client": "Inditex",
+      "start_date": "2021-03",
+      "end_date": "2022-01",
+      "current": false,
+      "domain": "Real-time streams for Inditex",
+      "focus": [
+        "dev"
+      ],
+      "highlights": [
+        "Real-time data stream processing for Inditex.",
+        "A new alerting platform for Inditex."
+      ]
+    },
+    {
+      "id": "amadeus",
+      "company": "Amadeus · Travel IMS",
+      "role": "Senior Software Engineer · Architect · Team Lead",
+      "team": null,
+      "client": null,
+      "start_date": "2017-04",
+      "end_date": "2021-03",
+      "current": false,
+      "domain": "Activities, hotels, flights, transfers",
+      "focus": [
+        "dev",
+        "arch"
+      ],
+      "highlights": [
+        "Analysed and defined a new third-party integration platform.",
+        "Connected third-party suppliers across products: activities, hotels, flights and transfers.",
+        "Team lead for a year: delivery, growing the team, coordination with other leads."
+      ]
+    },
+    {
+      "id": "hotelbeds",
+      "company": "Hotelbeds",
+      "role": "Software Engineer",
+      "team": null,
+      "client": null,
+      "start_date": "2014-06",
+      "end_date": "2017-03",
+      "current": false,
+      "domain": "Hotel sales platform",
+      "focus": [
+        "dev"
+      ],
+      "highlights": [
+        "New features for the online sales platform, in a high-transaction environment where performance mattered."
+      ]
+    },
+    {
+      "id": "early",
+      "company": "AdMargin, Mecalux, University of Oviedo, HC Energía",
+      "role": null,
+      "team": null,
+      "client": null,
+      "start_date": "2008-06",
+      "end_date": "2014-06",
+      "current": false,
+      "domain": "Early career",
+      "focus": [
+        "dev"
+      ],
+      "highlights": [
+        "AdMargin (advertising software, backend and frontend), Mecalux (software testing), research on home automation and robotics at the University of Oviedo, and data analysis at HC Energía."
+      ]
+    }
+  ],
+  "count": 7,
+  "_links": {
+    "self": "https://pablogomezdeltorno.es/api/experiences"
+  }
+}

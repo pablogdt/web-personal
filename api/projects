@@ -1,0 +1,29 @@
+{
+  "data": [
+    {
+      "id": "trailtag",
+      "name": "TrailTag",
+      "description": "An Android app for the mountains, which I build and maintain in my own time.",
+      "focus": "dev",
+      "url": "https://github.com/pablogdt/trailtag-android"
+    },
+    {
+      "id": "agent",
+      "name": "Issue-to-PR agent",
+      "description": "Claude Code and PowerShell read issues labelled “todo”, create a branch, implement the change, push it and open the pull request for my review.",
+      "focus": "ai",
+      "url": "https://github.com/pablogdt/trailtag-android/pulls"
+    },
+    {
+      "id": "cv",
+      "name": "CV as code",
+      "description": "One shared data module renders my CV in five visual styles, so the content lives in one place.",
+      "focus": "arch",
+      "url": "https://github.com/pablogdt/cv"
+    }
+  ],
+  "count": 3,
+  "_links": {
+    "self": "https://pablogomezdeltorno.es/api/projects"
+  }
+}

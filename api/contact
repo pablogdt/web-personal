@@ -1,0 +1,9 @@
+{
+  "email": "pablogdt@gmail.com",
+  "linkedin": "https://www.linkedin.com/in/pablogomezdeltorno/",
+  "github": "https://github.com/pablogdt",
+  "_links": {
+    "self": "https://pablogomezdeltorno.es/api/contact",
+    "me": "https://pablogomezdeltorno.es/api/me"
+  }
+}
