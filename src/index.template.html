@@ -187,14 +187,14 @@
     en: { theme: { dark: "light", light: "dark" }, hint: "Try:", typeHere: "type a command", sections: "Endpoints",
           me: "Who I am and what I do", experience: "Where I've worked, newest first", projects: "Things I build in my own time",
           skills: "Tools I work with", education: "Education and languages", contact: "Get in touch",
-          unknown: "command not found. Type help.", copied: "Email copied", palette: "Type a command or section…",
-          help: [["help", "list commands"], ["api", "list API endpoints"], ["curl /<resource>", "call the API, e.g. curl /experiences"], ["whoami", "short profile"], ["experience", "career, newest first"], ["skills", "toolbox"], ["projects", "side projects"], ["contact", "how to reach me"], ["open github|linkedin", "open a profile"], ["lang en|es", "switch language"], ["theme", "toggle light/dark"], ["clear", "clear the screen"]],
+          unknown: "command not found. Type help.", mailOpen: "Opening your email app…", mailSubject: "Hello from your website", copied: "Email copied", palette: "Type a command or section…",
+          help: [["help", "list commands"], ["api", "list API endpoints"], ["curl /<resource>", "call the API, e.g. curl /experiences"], ["whoami", "short profile"], ["experience", "career, newest first"], ["skills", "toolbox"], ["projects", "side projects"], ["contact", "how to reach me"], ["mail [message]", "write me from your email app"], ["open github|linkedin", "open a profile"], ["lang en|es", "switch language"], ["theme", "toggle light/dark"], ["clear", "clear the screen"]],
           foot: "Hand-written HTML. Hosted on GitHub Pages. Press Ctrl K to navigate." },
     es: { theme: { dark: "claro", light: "oscuro" }, hint: "Prueba:", typeHere: "escribe un comando", sections: "Endpoints",
           me: "Quién soy y a qué me dedico", experience: "Dónde he trabajado, de lo más reciente a lo más antiguo", projects: "Lo que construyo en mi tiempo libre",
           skills: "Herramientas con las que trabajo", education: "Formación e idiomas", contact: "Contacto",
-          unknown: "comando no encontrado. Escribe help.", copied: "Email copiado", palette: "Escribe un comando o sección…",
-          help: [["help", "lista de comandos"], ["api", "lista de endpoints de la API"], ["curl /<recurso>", "llama a la API, p. ej. curl /experiences"], ["whoami", "perfil breve"], ["experience", "trayectoria, lo más reciente primero"], ["skills", "herramientas"], ["projects", "proyectos propios"], ["contact", "cómo contactarme"], ["open github|linkedin", "abrir un perfil"], ["lang en|es", "cambiar idioma"], ["theme", "cambiar claro/oscuro"], ["clear", "limpiar la pantalla"]],
+          unknown: "comando no encontrado. Escribe help.", mailOpen: "Abriendo tu app de correo…", mailSubject: "Hola desde tu web", copied: "Email copiado", palette: "Escribe un comando o sección…",
+          help: [["help", "lista de comandos"], ["api", "lista de endpoints de la API"], ["curl /<recurso>", "llama a la API, p. ej. curl /experiences"], ["whoami", "perfil breve"], ["experience", "trayectoria, lo más reciente primero"], ["skills", "herramientas"], ["projects", "proyectos propios"], ["contact", "cómo contactarme"], ["mail [mensaje]", "escríbeme desde tu app de correo"], ["open github|linkedin", "abrir un perfil"], ["lang en|es", "cambiar idioma"], ["theme", "cambiar claro/oscuro"], ["clear", "limpiar la pantalla"]],
           foot: "HTML escrito a mano. Alojado en GitHub Pages. Pulsa Ctrl K para navegar." }
   };
   function u() { return UI[S.lang]; }
@@ -235,7 +235,7 @@
     });
   }
   var cmds = {
-    help: function () { return u().help.map(function (h) { return '<span class="k">' + (h[0] + "                      ").slice(0, 22) + "</span>" + '<span class="c">' + h[1] + "</span>"; }).join("\n"); },
+    help: function () { return u().help.map(function (h) { return '<span class="k">' + esc((h[0] + "                      ").slice(0, 22)) + "</span>" + '<span class="c">' + h[1] + "</span>"; }).join("\n"); },
     whoami: function () { return json(R["/me"]); },
     api: function () { return '<span class="c"># ' + BASE + "</span>\n" + Object.keys(R).map(function (p) { return '<span class="k">GET</span> ' + p; }).join("\n"); },
     experience: function () {
@@ -249,6 +249,12 @@
     clear: function () { while (out.children.length > 1) out.removeChild(out.firstChild); return null; },
     theme: function () { S.toggleTheme(); return '<span class="c">theme = ' + S.theme + "</span>"; }
   };
+  /* Opens the visitor's own email app: nothing is sent by the site, so there is nothing for bots to abuse */
+  function mail(text) {
+    var href = "mailto:" + C.email + "?subject=" + encodeURIComponent(u().mailSubject) + (text ? "&body=" + encodeURIComponent(text) : "");
+    window.location.href = href;
+    return '<span class="c">' + u().mailOpen + "</span>";
+  }
   function run(v) {
     if (!v) return;
     var parts = v.toLowerCase().split(/\s+/), c = parts[0];
@@ -256,6 +262,7 @@
     if (c === "open" && C.links[parts[1]]) { window.open(C.links[parts[1]], "_blank", "noopener"); return; }
     if (c === "ls") c = "help";
     if (c === "experiences") c = "experience";
+    if (c === "mail") { print(mail(v.replace(/^\s*mail\s*/i, ""))); return; }
     if (c === "curl" || c === "get") { print(curl(parts.filter(function (x, i) { return i > 0 && x.charAt(0) !== "-"; })[0])); return; }
     var f = cmds[c];
     var r = f ? f() : '<span class="n">' + esc(c) + ": " + u().unknown + "</span>";
@@ -317,6 +324,7 @@
     return SECTIONS.map(function (s) { return { label: "GET " + s[1], hint: u()[s[0]], run: function () { document.getElementById(s[0]).scrollIntoView(); } }; }).concat([
       { label: es ? "Cambiar a tema " + u().theme[S.theme] : "Switch to " + u().theme[S.theme] + " theme", hint: "theme", run: S.toggleTheme },
       { label: es ? "Switch to English" : "Cambiar a español", hint: "lang", run: function () { S.setLang(es ? "en" : "es"); } },
+      { label: es ? "Escribirme un email" : "Write me an email", hint: "mail", run: function () { mail(""); } },
       { label: es ? "Copiar email" : "Copy email", hint: C.email, run: function () { navigator.clipboard && navigator.clipboard.writeText(C.email).then(function () { toast(u().copied); }); } },
       { label: es ? "Abrir GitHub" : "Open GitHub", hint: "github.com/" + C.handle, run: function () { window.open(C.links.github, "_blank", "noopener"); } },
       { label: es ? "Abrir LinkedIn" : "Open LinkedIn", hint: "linkedin", run: function () { window.open(C.links.linkedin, "_blank", "noopener"); } }
@@ -357,7 +365,7 @@
     $("langBtn").textContent = S.lang === "es" ? "EN" : "ES";
     $("langBtn").setAttribute("aria-label", S.lang === "es" ? "Switch to English" : "Cambiar a español");
     $("themeBtn").textContent = U.theme[S.theme];
-    $("hint").innerHTML = U.hint + " " + ["help", "experience", "skills", "contact", "theme"].map(function (c) { return '<button type="button" data-c="' + c + '">' + c + "</button>"; }).join("");
+    $("hint").innerHTML = U.hint + " " + ["help", "experience", "api", "mail", "theme"].map(function (c) { return '<button type="button" data-c="' + c + '">' + c + "</button>"; }).join("");
     $("foot").textContent = U.foot;
     document.title = C.name + " · " + (S.lang === "es" ? "Arquitecto de software" : "Software architect");
   }
