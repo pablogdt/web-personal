@@ -26,12 +26,12 @@
     "start_date": "2026-10"
   },
   "_links": {
-    "self": "https://pablogomezdeltorno.es/api/me",
-    "experiences": "https://pablogomezdeltorno.es/api/experiences",
-    "projects": "https://pablogomezdeltorno.es/api/projects",
-    "skills": "https://pablogomezdeltorno.es/api/skills",
-    "education": "https://pablogomezdeltorno.es/api/education",
-    "languages": "https://pablogomezdeltorno.es/api/languages",
-    "contact": "https://pablogomezdeltorno.es/api/contact"
+    "self": "https://pablogdt.es/api/me",
+    "experiences": "https://pablogdt.es/api/experiences",
+    "projects": "https://pablogdt.es/api/projects",
+    "skills": "https://pablogdt.es/api/skills",
+    "education": "https://pablogdt.es/api/education",
+    "languages": "https://pablogdt.es/api/languages",
+    "contact": "https://pablogdt.es/api/contact"
   }
 }

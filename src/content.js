@@ -2,7 +2,7 @@
 window.CONTENT = {
   name: "Pablo Gómez del Torno",
   handle: "pablogdt",
-  domain: "pablogomezdeltorno.es",
+  domain: "pablogdt.es",
   location: "Oviedo, Asturias",
   role: { en: "Software Architect", es: "Arquitecto de software" },
   headline: { en: "Software engineer specialised in API integrations", es: "Ingeniero de software especializado en integración de APIs" },
